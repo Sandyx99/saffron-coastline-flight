@@ -39,10 +39,7 @@ async function main(): Promise<void> {
   });
   const dossier = await buildDossier(outDir, caps);
   if (dossier !== undefined && dossier !== null) {
-    writeFileSync(
-      join(outDir, "dossier.json"),
-      JSON.stringify(dossier, null, 2) + "\n",
-    );
+    writeFileSync(join(outDir, "dossier.json"), dossier);
   }
   console.log(`Saffron Coastline: game + screenshots copied, dossier at ${join(outDir, "dossier.json")}`);
 }
